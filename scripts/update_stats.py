@@ -14,6 +14,9 @@ def yt(h):
 def tg(c):
     t = get(f"https://t.me/{c}")
     return num(re.search(r'tgme_page_extra">([0-9 ,.KM]+) (?:subscribers|members)', t).group(1).replace(" ", ""))
+def fb(u):
+    t = get(f"https://www.facebook.com/{u}", ua="facebookexternalhit/1.1")
+    return num(re.search(r'([0-9.,]+[KM]?) followers', t).group(1))
 def ig(u):
     t = get(f"https://www.instagram.com/{u}/embed/", ua="HarkPanels/1.0")
     return int(re.search(r'followers_count\\?":(\d+)', t).group(1))
@@ -23,6 +26,8 @@ SOURCES = [
     ("telegram_solidworks", "Telegram · SolidWorks 3D", lambda: tg("solidworks3Di")),
     ("telegram_mechanical", "Telegram · Mechanical Power", lambda: tg("mechanical_Power_Aj")),
     ("instagram", "Instagram · abd_alkafi_jawhar", lambda: ig("abd_alkafi_jawhar")),
+    ("instagram_hidaya", "Instagram · hidaya_hj1", lambda: ig("hidaya_hj1")),
+    ("facebook", "Facebook · abd.alkafi.jawhar", lambda: fb("abd.alkafi.jawhar")),
 ]
 path = os.path.join(os.path.dirname(__file__), "..", "stats.json")
 try: old = {i["id"]: i for i in json.load(open(path))["items"]}
