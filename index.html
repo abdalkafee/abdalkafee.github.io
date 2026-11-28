@@ -35,6 +35,13 @@ section{padding:70px 0}
 h2{font-size:1.9rem;font-weight:800;margin-bottom:8px;background:var(--grad);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:wave 8s linear infinite;display:inline-block}
 .sub{color:var(--mut);margin-bottom:34px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.stats{padding:10px 0 0}
+.stbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 20px;text-align:center}
+.stbox .big{font-size:3rem;font-weight:800;background:linear-gradient(90deg,#38bdf8,#2563eb,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.stbox .lbl{color:var(--mut);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.9rem;direction:ltr}
+.chip b{color:#2dd4bf;margin-left:6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.25s}
 .card:hover{border-color:var(--tq);box-shadow:0 8px 30px rgba(56,189,248,.15);transform:translateY(-4px)}
 .card .ic{font-size:1.9rem}
@@ -72,6 +79,13 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 <a class="btn o" href="#services">خدماتي</a>
 <a class="btn o" href="#contact">اطلب خدمة</a>
 </div></header>
+
+<section class="stats"><div class="wrap"><div class="stbox">
+<div class="big" id="stTotal">8,433+</div>
+<div class="lbl">مجموع المتابعين والمشتركين على كل قنواتي وصفحاتي</div>
+<div class="chips" id="stChips">
+<span class="chip">YouTube · Jawhar Gamer<b>7,030</b></span><span class="chip">YouTube · Jawhar SolidWorks<b>149</b></span><span class="chip">Telegram · SolidWorks 3D<b>277</b></span><span class="chip">Telegram · Mechanical Power<b>531</b></span><span class="chip">Instagram · abd_alkafi_jawhar<b>446</b></span>
+</div></div></div></section>
 
 <section id="services"><div class="wrap">
 <h2>شو بقدّم</h2><p class="sub">خدمات مونتاج ومحتوى لصناع المحتوى والمشاريع.</p>
@@ -137,6 +151,13 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 (function(){var r=document.querySelectorAll('.reel'),i=0,c=document.getElementById('rc');
 function go(n){r[i].classList.remove('on');i=(n+r.length)%r.length;r[i].classList.add('on');c.textContent=(i+1)+' / '+r.length;}
 document.getElementById('rn').onclick=function(){go(i+1)};document.getElementById('rp').onclick=function(){go(i-1)};})();
+</script>
+<script>
+fetch('stats.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){
+var f=function(n){return n.toLocaleString('en-US')};
+document.getElementById('stTotal').textContent=f(d.total)+'+';
+document.getElementById('stChips').innerHTML=d.items.map(function(i){return '<span class="chip">'+i.label+'<b>'+f(i.count)+'</b></span>'}).join('');
+}).catch(function(){});
 </script>
 </body>
 </html>
