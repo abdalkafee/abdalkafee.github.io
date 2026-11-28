@@ -46,10 +46,25 @@ h2{font-size:1.9rem;font-weight:800;margin-bottom:8px;background:var(--grad);bac
 .stpop h4{margin:0 0 10px;font-size:.95rem;color:var(--mut);font-weight:600}
 .stpop .row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line);font-size:.9rem}
 .stpop .row span{direction:ltr}.stpop .row b{color:#2dd4bf;direction:ltr}
-.blend{background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(139,92,246,.15));border:1px solid var(--line);border-radius:22px;padding:34px 26px;text-align:center}
-.blend h2{margin-top:0}.blend p{max-width:720px;margin:0 auto 18px;color:var(--mut);line-height:1.9}
-.blend .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.blend .tags span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.9rem}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.blend{position:relative;border-radius:26px;padding:3px;background:conic-gradient(from var(--ang),#2563eb,#38bdf8,#2dd4bf,#8b5cf6,#2563eb);animation:spin 5s linear infinite;box-shadow:0 0 60px rgba(56,189,248,.25)}
+@keyframes spin{to{--ang:360deg}}
+.blend .in{position:relative;overflow:hidden;border-radius:23px;background:#0a1028;padding:44px 26px;text-align:center}
+.blend .in::before,.blend .in::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 8s ease-in-out infinite alternate}
+.blend .in::before{background:#2563eb;top:-80px;right:-60px}.blend .in::after{background:#8b5cf6;bottom:-90px;left:-60px;animation-delay:-4s}
+@keyframes float{to{transform:translate(40px,30px) scale(1.15)}}
+.blend .in>*{position:relative;z-index:1}
+.blend .kick{display:inline-block;font-size:.85rem;letter-spacing:1px;color:#2dd4bf;border:1px solid rgba(45,212,191,.4);border-radius:999px;padding:5px 14px;margin-bottom:14px}
+.blend h2{margin:0 0 14px;font-size:2.3rem;background:linear-gradient(90deg,#38bdf8,#2dd4bf,#8b5cf6,#38bdf8);background-size:200% auto;animation:wave 5s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+.blend p{max-width:700px;margin:0 auto 30px;color:#cbd5e1;line-height:2;font-size:1.05rem}
+.flow{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px}
+.step{width:130px;padding:16px 8px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.3s}
+.step:hover{transform:translateY(-6px);border-color:#38bdf8;box-shadow:0 10px 30px rgba(56,189,248,.25)}
+.step i{display:block;font-style:normal;font-size:1.9rem;margin-bottom:6px}
+.step b{font-size:.92rem}
+.flow .ar{color:#38bdf8;font-size:1.4rem;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3;transform:translateX(-4px)}}
+@media(max-width:640px){.blend h2{font-size:1.7rem}.step{width:42%}.flow .ar{display:none}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.25s}
 .card:hover{border-color:var(--tq);box-shadow:0 8px 30px rgba(56,189,248,.15);transform:translateY(-4px)}
 .card .ic{font-size:1.9rem}
@@ -103,11 +118,16 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 <div class="card"><div class="ic">🚗</div><h3>بيع قطع سيارات جديدة</h3><p>قطع جديدة لسيارات بيجو، رينو، داسيا وفولفو.</p></div>
 </div></div></section>
 
-<section id="blend"><div class="wrap"><div class="blend">
+<section id="blend"><div class="wrap"><div class="blend"><div class="in">
+<span class="kick">هندسة × مونتاج</span>
 <h2>لما الهندسة بتلتقي بالمونتاج</h2>
 <p>بستفيد من خبرتي بالتصميم والمونتاج لأعرض المشاريع والعروض التقديمية والدروس بأفضل صورة ممكنة، وبأبسط طريقة بتوصل فيها المعلومة.</p>
-<div class="tags"><span>🎓 مشاريع هندسية</span><span>📊 عروض تقديمية</span><span>📚 دروس وشروحات</span><span>🎬 فيديو وموشن</span></div>
-</div></div></section>
+<div class="flow">
+<div class="step"><i>💡</i><b>الفكرة</b></div><span class="ar">←</span>
+<div class="step"><i>🎨</i><b>التصميم</b></div><span class="ar">←</span>
+<div class="step"><i>🎬</i><b>المونتاج</b></div><span class="ar">←</span>
+<div class="step"><i>✅</i><b>معلومة واضحة</b></div>
+</div></div></div></div></section>
 
 <section id="channels"><div class="wrap">
 <h2>قنواتي ومحتواي</h2><p class="sub">أعمال حقيقية منشورة بتحكي عن أسلوبي.</p>
