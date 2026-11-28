@@ -35,13 +35,17 @@ section{padding:70px 0}
 h2{font-size:1.9rem;font-weight:800;margin-bottom:8px;background:var(--grad);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:wave 8s linear infinite;display:inline-block}
 .sub{color:var(--mut);margin-bottom:34px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.stats{padding:10px 0 0}
-.stbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 20px;text-align:center}
-.stbox .big{font-size:3rem;font-weight:800;background:linear-gradient(90deg,#38bdf8,#2563eb,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
-.stbox .lbl{color:var(--mut);margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.9rem;direction:ltr}
-.chip b{color:#2dd4bf;margin-left:6px}
+.stw{position:relative;display:inline-block;margin:6px;vertical-align:middle}
+.stbtn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer;border:0;isolation:isolate}
+.stbtn::before{content:"";position:absolute;inset:0;border-radius:999px;padding:2px;background:repeating-linear-gradient(120deg,#2563eb 0 14px,#38bdf8 14px 28px,#2dd4bf 28px 42px,#8b5cf6 42px 56px);background-size:200% 200%;animation:stw 3s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1}
+.stbtn svg{position:absolute;left:12px;right:12px;bottom:3px;width:calc(100% - 24px);height:6px;opacity:.9}
+.stbtn .n{background:linear-gradient(90deg,#38bdf8,#2dd4bf,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+@keyframes stw{to{background-position:200% 0}}
+.stpop{position:absolute;top:calc(100% + 10px);right:0;z-index:20;min-width:280px;background:#0d1430;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:right;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
+.stw.open .stpop{opacity:1;visibility:visible;transform:none}
+.stpop h4{margin:0 0 10px;font-size:.95rem;color:var(--mut);font-weight:600}
+.stpop .row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line);font-size:.9rem}
+.stpop .row span{direction:ltr}.stpop .row b{color:#2dd4bf;direction:ltr}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.25s}
 .card:hover{border-color:var(--tq);box-shadow:0 8px 30px rgba(56,189,248,.15);transform:translateY(-4px)}
 .card .ic{font-size:1.9rem}
@@ -75,17 +79,12 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 <img class="avatar" src="https://ugc.production.linktr.ee/5f6b04a7-5f7d-4568-8ec4-031fa3d00b86_1000708547.jpeg?io=true&size=avatar-v3_0" alt="عبد الكافي جوهر">
 <h1>عبد الكافي جوهر<br><span class="g">مهندس ومونتير وصانع محتوى</span></h1>
 <p>مهندس قوى ميكانيكية ومصمم CAD، ومونتير وصانع محتوى على يوتيوب وتيليغرام: مونتاج احترافي، تصميم صور مصغّرة، وشروحات هندسية بأسلوب سهل.</p>
+<div class="stw" id="stw"><button class="stbtn" id="stBtn" type="button">👥 <span class="n" id="stTotal">8,924+</span> متابع<svg viewBox="0 0 120 6" preserveAspectRatio="none"><path d="M0 3 Q7.5 0 15 3 T30 3 T45 3 T60 3 T75 3 T90 3 T105 3 T120 3" fill="none" stroke="url(#wg)" stroke-width="1.5"/><defs><linearGradient id="wg"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg></button>
+<div class="stpop"><h4>المتابعين على كل منصة</h4><div id="stRows"></div></div></div>
 <a class="btn p" href="#channels">شوف أعمالي</a>
 <a class="btn o" href="#services">خدماتي</a>
 <a class="btn o" href="#contact">اطلب خدمة</a>
 </div></header>
-
-<section class="stats"><div class="wrap"><div class="stbox">
-<div class="big" id="stTotal">8,433+</div>
-<div class="lbl">مجموع المتابعين والمشتركين على كل قنواتي وصفحاتي</div>
-<div class="chips" id="stChips">
-<span class="chip">YouTube · Jawhar Gamer<b>7,030</b></span><span class="chip">YouTube · Jawhar SolidWorks<b>149</b></span><span class="chip">Telegram · SolidWorks 3D<b>277</b></span><span class="chip">Telegram · Mechanical Power<b>531</b></span><span class="chip">Instagram · abd_alkafi_jawhar<b>446</b></span>
-</div></div></div></section>
 
 <section id="services"><div class="wrap">
 <h2>شو بقدّم</h2><p class="sub">خدمات مونتاج ومحتوى لصناع المحتوى والمشاريع.</p>
@@ -153,11 +152,14 @@ function go(n){r[i].classList.remove('on');i=(n+r.length)%r.length;r[i].classLis
 document.getElementById('rn').onclick=function(){go(i+1)};document.getElementById('rp').onclick=function(){go(i-1)};})();
 </script>
 <script>
+(function(){var w=document.getElementById('stw'),b=document.getElementById('stBtn'),f=function(n){return n.toLocaleString('en-US')};
+b.onclick=function(e){e.stopPropagation();w.classList.toggle('open')};
+w.addEventListener('mouseleave',function(){w.classList.remove('open')});
+document.addEventListener('click',function(e){if(!w.contains(e.target))w.classList.remove('open')});
 fetch('stats.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){
-var f=function(n){return n.toLocaleString('en-US')};
 document.getElementById('stTotal').textContent=f(d.total)+'+';
-document.getElementById('stChips').innerHTML=d.items.map(function(i){return '<span class="chip">'+i.label+'<b>'+f(i.count)+'</b></span>'}).join('');
-}).catch(function(){});
+document.getElementById('stRows').innerHTML=d.items.map(function(i){return '<div class="row"><span>'+i.label+'</span><b>'+f(i.count)+'</b></div>'}).join('');
+}).catch(function(){});})();
 </script>
 </body>
 </html>
