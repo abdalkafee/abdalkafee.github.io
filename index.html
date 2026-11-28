@@ -50,13 +50,18 @@ h2{font-size:1.9rem;font-weight:800;margin-bottom:8px;background:var(--grad);bac
 .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
 footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-top:1px solid var(--line)}
 @media(max-width:640px){nav ul{display:none}.hero h1{font-size:2rem}}
-.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.reel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.reel iframe{width:100%;height:430px;border:0;display:block;background:#fff}
+.slider{display:flex;align-items:center;justify-content:center;gap:16px}
+.reels{position:relative;width:340px;max-width:calc(100vw - 140px);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.reel{display:none}.reel.on{display:block}
+.reel iframe{width:100%;height:560px;border:0;display:block;background:#fff}
+.arr{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--line);background:linear-gradient(135deg,#2563eb,#8b5cf6);color:#fff;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.arr:hover{transform:scale(1.08)}
+.cnt{text-align:center;color:var(--mut);margin-top:12px;font-weight:700}
+@media(max-width:640px){.slider{gap:8px}.arr{width:40px;height:40px}.reel iframe{height:500px}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#" class="logo">Jawhar <span>Gamer</span> ツ</a>
+<nav><div class="wrap"><a href="#" class="logo" dir="ltr">Eng. Abd Alkafi <span>Jawhar</span></a>
 <ul><li><a href="#services">الخدمات</a></li><li><a href="#channels">القنوات</a></li><li><a href="#tools">الأدوات</a></li><li><a href="#work">أعمالي</a></li><li><a href="#contact">تواصل</a></li></ul></div></nav>
 
 <header class="hero"><div class="wrap">
@@ -99,17 +104,21 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 
 <section id="work"><div class="wrap">
 <h2>من شغلي</h2><p class="sub">ريلز من مونتاجي على إنستغرام.</p>
+<div class="slider"><button class="arr" id="rp" aria-label="السابق">→</button>
 <div class="reels">
-<div class="reel"><iframe src="https://www.instagram.com/reel/DUnzekCiMLd/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Reel 1"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DWRsmjnDubo/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Reel 2"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DXmvP36CO4O/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Reel 3"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/Dd4UGb1R66O/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Reel 4"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DX7JItGI3lR/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Reel 5"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DXzsL47IZVo/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Reel 6"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/De4rCuAh3Cw/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Reel 7"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DaDylyfD13e/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Reel 8"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DYH3qZiocQm/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Reel 9"></iframe></div>
-</div></div></section>
+<div class="reel on"><iframe src="https://www.instagram.com/reel/DUnzekCiMLd/embed" allowtransparency="true" scrolling="no" title="Reel 1"></iframe></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DWRsmjnDubo/embed" allowtransparency="true" scrolling="no" title="Reel 2"></iframe></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DXmvP36CO4O/embed" allowtransparency="true" scrolling="no" title="Reel 3"></iframe></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/Dd4UGb1R66O/embed" allowtransparency="true" scrolling="no" title="Reel 4"></iframe></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DX7JItGI3lR/embed" allowtransparency="true" scrolling="no" title="Reel 5"></iframe></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DXzsL47IZVo/embed" allowtransparency="true" scrolling="no" title="Reel 6"></iframe></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/De4rCuAh3Cw/embed" allowtransparency="true" scrolling="no" title="Reel 7"></iframe></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DaDylyfD13e/embed" allowtransparency="true" scrolling="no" title="Reel 8"></iframe></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DYH3qZiocQm/embed" allowtransparency="true" scrolling="no" title="Reel 9"></iframe></div>
+</div>
+<button class="arr" id="rn" aria-label="التالي">←</button></div>
+<div class="cnt" id="rc">1 / 9</div>
+</div></section>
 
 <section id="contact"><div class="wrap"><div class="contact">
 <h2>عندك خدمة وبدك شغل احترافي؟</h2>
@@ -124,5 +133,10 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 </div></div></div></section>
 
 <footer>© 2026 عبد الكافي جوهر · Jawhar Gamer ツ</footer>
+<script>
+(function(){var r=document.querySelectorAll('.reel'),i=0,c=document.getElementById('rc');
+function go(n){r[i].classList.remove('on');i=(n+r.length)%r.length;r[i].classList.add('on');c.textContent=(i+1)+' / '+r.length;}
+document.getElementById('rn').onclick=function(){go(i+1)};document.getElementById('rp').onclick=function(){go(i-1)};})();
+</script>
 </body>
 </html>
