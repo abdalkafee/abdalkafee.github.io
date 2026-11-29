@@ -99,6 +99,25 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 .arr:hover{transform:scale(1.08)}
 .cnt{text-align:center;color:var(--mut);margin-top:12px;font-weight:700}
 @media(max-width:640px){.slider{gap:8px}.arr{width:40px;height:40px}.reel iframe{height:500px}}
+/* compact */
+#blend{padding:24px 0}
+.blend{border-radius:18px;box-shadow:0 0 30px rgba(56,189,248,.18)}
+.blend .in{border-radius:16px;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;text-align:right}
+.blend .in::before,.blend .in::after{width:140px;height:140px;filter:blur(50px)}
+.blend .kick{display:none}
+.blend h2{font-size:1.25rem;margin:0;white-space:nowrap}
+.blend p{flex:1;min-width:220px;margin:0;font-size:.88rem;line-height:1.7}
+.flow{gap:4px;flex-wrap:nowrap}
+.step{width:auto;padding:6px 10px;border-radius:12px;display:flex;align-items:center;gap:5px}
+.step i{font-size:1rem;margin:0}
+.step b{font-size:.78rem;white-space:nowrap}
+.flow .ar{font-size:.9rem}
+@media(max-width:760px){.blend .in{flex-direction:column;text-align:center}.blend h2{white-space:normal}.flow{flex-wrap:wrap;justify-content:center}.flow .ar{display:none}.step{width:auto}}
+#services .grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#services .card{padding:16px;border-radius:14px}
+#services .card .ic{font-size:1.5rem;margin-bottom:4px}
+#services .card h3{font-size:1rem;margin-bottom:4px}
+#services .card p{font-size:.83rem;line-height:1.6}
 </style>
 </head>
 <body>
