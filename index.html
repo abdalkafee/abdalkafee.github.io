@@ -65,14 +65,6 @@ h2{font-size:1.9rem;font-weight:800;margin-bottom:8px;background:var(--grad);bac
 .flow .ar{color:#38bdf8;font-size:1.4rem;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.3;transform:translateX(-4px)}}
 @media(max-width:640px){.blend h2{font-size:1.7rem}.step{width:42%}.flow .ar{display:none}}
-.card.dd{position:relative}
-.card.dd .more{display:inline-block;margin-top:8px;font-size:.82rem;color:var(--tq)}
-.ddl{position:absolute;top:calc(100% - 8px);right:0;left:0;z-index:15;background:var(--card);border:1px solid var(--sky);border-radius:16px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.22s}
-.card.dd:hover .ddl,.card.dd.open .ddl{opacity:1;visibility:visible;transform:none}
-.ddl ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.ddl li{font-size:.9rem;padding:4px 0;border-bottom:1px dashed var(--line)}
-.ddl li:last-child{border:0}
-.ddl li::before{content:"◆ ";color:var(--sky);font-size:.7rem}
 .thm{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:1.15rem;cursor:pointer;display:grid;place-items:center;transition:.25s;flex:none}
 .thm:hover{transform:rotate(25deg);border-color:var(--sky)}
 nav .nr{display:flex;align-items:center;gap:18px}
@@ -83,7 +75,6 @@ body.light .stpop{background:#fff}
 body.light .blend .in{background:#fff}
 body.light .blend p{color:#334155}
 body.light .card,body.light .reels{box-shadow:0 6px 20px rgba(15,23,42,.06)}
-body.light .ddl{box-shadow:0 20px 40px rgba(15,23,42,.15)}
 body,nav,.card,.stpop,.blend .in{transition:background .35s,color .35s,border-color .35s}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.25s}
 .card:hover{border-color:var(--tq);box-shadow:0 8px 30px rgba(56,189,248,.15);transform:translateY(-4px)}
@@ -133,9 +124,9 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 <div class="card"><div class="ic">🖼️</div><h3>تصميم صور مصغّرة</h3><p>ثمبنيلات لافتة بالفوتوشوب بترفع نسبة النقر على الفيديو.</p></div>
 <div class="card"><div class="ic">⚙️</div><h3>محتوى هندسي وتعليمي</h3><p>شروحات سوليدووركس ورسوم ثلاثية الأبعاد وأنيميشن للتصاميم الهندسية.</p></div>
 <div class="card"><div class="ic">🛠️</div><h3>تصاميم ميكانيكية 3D</h3><p>تصميم ونمذجة قطع وتجميعات ميكانيكية ثلاثية الأبعاد على سوليدووركس.</p></div>
-<div class="card dd"><div class="ic">🎓</div><h3>خدمات جامعية</h3><p>مساعدة بالمشاريع الجامعية ودروس خصوصية.</p><span class="more">المواد ▾</span><div class="ddl"><ul><li>مقاومة مواد 1، 2</li><li>تصميم عناصر آلات 1، 2</li><li>نظرية آلات</li><li>رسم هندسي 1، 2</li><li>تصميم بمساعدة الحاسب</li><li>تحكم آلي</li><li>أسس الروبوت الصناعي</li><li>هندسة التهوية</li><li>محركات احتراق داخلي 1، 2، 3</li><li>ديناميك آلات واهتزازات</li><li>ميكانيك هندسي 1، 2</li><li>وغيرها...</li></ul></div></div>
+<div class="card"><div class="ic">🎓</div><h3>خدمات جامعية</h3><p>مساعدة بالمشاريع الجامعية ودروس خصوصية.</p></div>
 <div class="card"><div class="ic">📘</div><h3>تنسيق وتصميم مشاريع التخرج</h3><p>تنسيق ملفات مشاريع التخرج وتصميم أغلفة احترافية إلها.</p></div>
-<div class="card dd"><div class="ic">🚗</div><h3>بيع قطع سيارات جديدة</h3><p>قطع جديدة لسيارات بيجو، رينو، داسيا وفولفو.</p><span class="more">القطع ▾</span><div class="ddl"><ul><li>بواجي بجميع أنواعها</li><li>مضخة بنزين داخلية بجميع أنواعها</li><li>زيوت وإضافات</li><li>قطع محرك ودوزان لسيارات رينو، فولفو، بيجو وداسيا</li></ul></div></div>
+<div class="card"><div class="ic">🚗</div><h3>بيع قطع سيارات جديدة</h3><p>قطع جديدة لسيارات بيجو، رينو، داسيا وفولفو.</p></div>
 <div class="card"><div class="ic">🧾</div><h3>محاسبة باستخدام البيان</h3><p>مسك الحسابات والفواتير والمخزون على برنامج البيان المحاسبي.</p></div>
 </div></div></section>
 
@@ -217,9 +208,7 @@ document.getElementById('stRows').innerHTML=d.items.map(function(i){return '<div
 (function(){var b=document.body,t=document.getElementById('thm');
 function set(l){b.classList.toggle('light',l);t.textContent=l?'🌙':'☀️';try{localStorage.setItem('thm',l?'light':'dark')}catch(e){}}
 try{if(localStorage.getItem('thm')==='light')set(true)}catch(e){}
-t.onclick=function(){set(!b.classList.contains('light'))};
-document.querySelectorAll('.card.dd').forEach(function(c){c.addEventListener('click',function(e){e.stopPropagation();c.classList.toggle('open')})});
-document.addEventListener('click',function(){document.querySelectorAll('.card.dd.open').forEach(function(c){c.classList.remove('open')})});})();
+t.onclick=function(){set(!b.classList.contains('light'))};})();
 </script>
 </body>
 </html>
