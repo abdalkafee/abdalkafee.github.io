@@ -107,6 +107,16 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 .vid{position:relative;border-radius:18px;padding:2px;background:conic-gradient(from var(--ang),#2563eb,#38bdf8,#2dd4bf,#8b5cf6,#2563eb);animation:spin 6s linear infinite;box-shadow:0 10px 30px rgba(56,189,248,.18)}
 .vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#0a1028}
 .vid figcaption{position:absolute;bottom:10px;right:12px;left:12px;padding:6px 12px;border-radius:999px;background:rgba(7,11,26,.7);backdrop-filter:blur(8px);color:#eaf2ff;font-size:.85rem;font-weight:700;width:fit-content}
+.swg{margin:0 auto 38px;max-width:720px}
+.swg h3{text-align:center;font-size:1.2rem;margin-bottom:12px}
+.swg .row2{display:flex;align-items:center;gap:14px}
+.swbox{position:relative;flex:1;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#ffffff 0,#e3eaf7 60%,#c9d5ec 100%);border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px rgba(56,189,248,.35),0 14px 40px rgba(37,99,235,.25)}
+.sws{position:absolute;inset:0;opacity:0;transform:scale(.96);transition:opacity .6s,transform .6s}
+.sws.on{opacity:1;transform:none}
+.sws img{width:100%;height:100%;object-fit:contain;padding:18px}
+.sws b{position:absolute;bottom:12px;right:50%;transform:translateX(50%);background:rgba(7,11,26,.78);color:#eaf2ff;padding:5px 14px;border-radius:999px;font-size:.85rem;white-space:nowrap}
+.swc{position:absolute;top:10px;left:12px;background:rgba(7,11,26,.7);color:#fff;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;direction:ltr}
+@media(max-width:640px){.swg .row2{gap:8px}}
 .cnt{text-align:center;color:var(--mut);margin-top:12px;font-weight:700}
 @media(max-width:640px){.slider{gap:8px}.arr{width:40px;height:40px}.reel iframe{height:500px}}
 /* compact */
@@ -191,6 +201,31 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 <figure class="vid"><video src="videos/quarter-car.mp4" poster="videos/quarter-car.jpg" autoplay muted loop playsinline preload="auto"></video><figcaption>معادلة التحليل الديناميكي لنموذج ربع سيارة</figcaption></figure>
 <figure class="vid"><video src="videos/shock-absorber.mp4" poster="videos/shock-absorber.jpg" autoplay muted loop playsinline preload="auto"></video><figcaption>تجميع مساعد سيارة 3D</figcaption></figure>
 </div>
+<div class="swg" id="swg"><h3>🛠️ معرض تصاميمي على سوليدووركس</h3>
+<div class="row2"><button class="arr" id="sp" aria-label="السابق">→</button>
+<div class="swbox">
+<div class="sws on"><img src="solid/clevis-hook.webp" alt="خطاف رافعة - تصميم سوليدووركس" loading="eager"><b>خطاف رافعة</b></div>
+<div class="sws"><img src="solid/roller-gear.webp" alt="ترس بكرة مسنّن - تصميم سوليدووركس" loading="eager"><b>ترس بكرة مسنّن</b></div>
+<div class="sws"><img src="solid/solar-panel.webp" alt="لوح طاقة شمسية - تصميم سوليدووركس" loading="lazy"><b>لوح طاقة شمسية</b></div>
+<div class="sws"><img src="solid/mouse-roll.webp" alt="بكرة ماوس T-Wolf V7 - تصميم سوليدووركس" loading="lazy"><b>بكرة ماوس T-Wolf V7</b></div>
+<div class="sws"><img src="solid/part100.webp" alt="قطعة كروية بزعانف - تصميم سوليدووركس" loading="lazy"><b>قطعة كروية بزعانف</b></div>
+<div class="sws"><img src="solid/roll-1.webp" alt="بكرة - تصميم سوليدووركس" loading="lazy"><b>بكرة</b></div>
+<div class="sws"><img src="solid/part1.webp" alt="أسطوانة مفرّغة حلزونية - تصميم سوليدووركس" loading="lazy"><b>أسطوانة مفرّغة حلزونية</b></div>
+<div class="sws"><img src="solid/king.webp" alt="قطعة الملك - تصميم سوليدووركس" loading="lazy"><b>قطعة الملك</b></div>
+<div class="sws"><img src="solid/poly.webp" alt="مجسّم سداسي - تصميم سوليدووركس" loading="lazy"><b>مجسّم سداسي</b></div>
+<div class="sws"><img src="solid/part22.webp" alt="قاعدة بأقواس - تصميم سوليدووركس" loading="lazy"><b>قاعدة بأقواس</b></div>
+<div class="sws"><img src="solid/part3.webp" alt="وصلة ميكانيكية - تصميم سوليدووركس" loading="lazy"><b>وصلة ميكانيكية</b></div>
+<div class="sws"><img src="solid/tria.webp" alt="قاعدة بأرجل - تصميم سوليدووركس" loading="lazy"><b>قاعدة بأرجل</b></div>
+<div class="sws"><img src="solid/part7.webp" alt="عمود مضلّع بإطار - تصميم سوليدووركس" loading="lazy"><b>عمود مضلّع بإطار</b></div>
+<div class="sws"><img src="solid/part12.webp" alt="قاعدة دوّارة - تصميم سوليدووركس" loading="lazy"><b>قاعدة دوّارة</b></div>
+<div class="sws"><img src="solid/part9.webp" alt="مجسّم بأسطوانات - تصميم سوليدووركس" loading="lazy"><b>مجسّم بأسطوانات</b></div>
+<div class="sws"><img src="solid/part155.webp" alt="حامل بأقواس - تصميم سوليدووركس" loading="lazy"><b>حامل بأقواس</b></div>
+<div class="sws"><img src="solid/part2100.webp" alt="قاعدة مخروطية - تصميم سوليدووركس" loading="lazy"><b>قاعدة مخروطية</b></div>
+<div class="sws"><img src="solid/tamreen.webp" alt="حامل على قاعدة - تصميم سوليدووركس" loading="lazy"><b>حامل على قاعدة</b></div>
+<div class="sws"><img src="solid/support.webp" alt="حامل أنبوب - تصميم سوليدووركس" loading="lazy"><b>حامل أنبوب</b></div>
+<div class="sws"><img src="solid/pipe.webp" alt="أنبوب بانحناءات - تصميم سوليدووركس" loading="lazy"><b>أنبوب بانحناءات</b></div>
+<span class="swc" id="swc">1 / 20</span></div>
+<button class="arr" id="sn" aria-label="التالي">←</button></div></div>
 <div class="slider"><button class="arr" id="rp" aria-label="السابق">→</button>
 <div class="reels">
 <div class="reel on"><iframe src="https://www.instagram.com/reel/DUnzekCiMLd/embed" allowtransparency="true" scrolling="no" title="Reel 1"></iframe><a class="iglink" href="https://www.instagram.com/reel/DUnzekCiMLd/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
@@ -249,6 +284,13 @@ var cur='';ls.forEach(function(a){var t=document.querySelector(a.getAttribute('h
 ls.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')===cur)});tk=false}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});
 n.addEventListener('focusin',function(){n.classList.remove('hid')});up();})();
+</script>
+<script>
+(function(){var g=document.getElementById('swg'),r=g.querySelectorAll('.sws'),c=document.getElementById('swc'),i=0,t;
+function go(n){r[i].classList.remove('on');i=(n+r.length)%r.length;r[i].classList.add('on');c.textContent=(i+1)+' / '+r.length}
+function st(){clearInterval(t);t=setInterval(function(){go(i+1)},2000)}
+document.getElementById('sn').onclick=function(){go(i+1);st()};document.getElementById('sp').onclick=function(){go(i-1);st()};
+g.addEventListener('mouseenter',function(){clearInterval(t)});g.addEventListener('mouseleave',st);st();})();
 </script>
 </body>
 </html>
