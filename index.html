@@ -15,13 +15,17 @@ html{scroll-behavior:smooth}
 body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);line-height:1.8}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:9;background:rgba(7,11,26,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-nav .logo{font-weight:800;font-size:1.2rem}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1040px,calc(100% - 24px));z-index:50;background:rgba(10,16,40,.62);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(56,189,248,.22);border-radius:999px;box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.03) inset;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s,background .35s}
+nav.hid{transform:translate(-50%,calc(-100% - 30px));opacity:0;pointer-events:none}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px;max-width:none;padding:0 10px 0 22px;gap:14px}
+nav .logo{font-weight:800;font-size:1.1rem;white-space:nowrap}
 nav .logo span{color:var(--a)}
-nav ul{display:flex;gap:22px;list-style:none;font-size:.95rem;color:var(--mut)}
-nav ul a:hover{color:var(--txt)}
-.hero{padding:90px 0 70px;text-align:center;background:radial-gradient(circle at 20% 0,rgba(37,99,235,.28),transparent 55%),radial-gradient(circle at 80% 10%,rgba(139,92,246,.25),transparent 55%),radial-gradient(circle at 50% 60%,rgba(45,212,191,.12),transparent 60%)}
+nav ul{display:flex;gap:4px;list-style:none;font-size:.92rem;color:var(--mut)}
+nav ul a{display:block;padding:6px 14px;border-radius:999px;transition:.2s;white-space:nowrap}
+nav ul a:hover{color:var(--txt);background:rgba(56,189,248,.1)}
+nav ul a.act{color:#fff;background:linear-gradient(90deg,#2563eb,#8b5cf6)}
+section{scroll-margin-top:90px}
+.hero{padding:130px 0 70px;text-align:center;background:radial-gradient(circle at 20% 0,rgba(37,99,235,.28),transparent 55%),radial-gradient(circle at 80% 10%,rgba(139,92,246,.25),transparent 55%),radial-gradient(circle at 50% 60%,rgba(45,212,191,.12),transparent 60%)}
 .avatar{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid var(--tq);box-shadow:0 0 40px rgba(56,189,248,.45),0 0 80px rgba(139,92,246,.3)}
 .hero h1{font-size:2.6rem;font-weight:800;margin-top:18px}
 .hero h1 .g{background:var(--grad);background-size:200% auto;animation:wave 6s linear infinite;-webkit-background-clip:text;color:transparent}
@@ -69,7 +73,7 @@ h2{font-size:1.9rem;font-weight:800;margin-bottom:8px;background:var(--grad);bac
 .thm:hover{transform:rotate(25deg);border-color:var(--sky)}
 nav .nr{display:flex;align-items:center;gap:18px}
 body.light{--bg:#f4f7ff;--card:#ffffff;--line:#d6def0;--txt:#0f172a;--mut:#475569}
-body.light nav{background:rgba(244,247,255,.88)}
+body.light nav{background:rgba(255,255,255,.7);border-color:rgba(37,99,235,.2);box-shadow:0 12px 40px rgba(15,23,42,.12)}
 body.light .stbtn{color:#0f172a}
 body.light .stpop{background:#fff}
 body.light .blend .in{background:#fff}
@@ -90,13 +94,15 @@ body,nav,.card,.stpop,.blend .in{transition:background .35s,color .35s,border-co
 .contact{text-align:center;background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(56,189,248,.10),rgba(45,212,191,.10),rgba(139,92,246,.16));border:1px solid var(--line);border-radius:24px;padding:50px 24px}
 .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
 footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-top:1px solid var(--line)}
-@media(max-width:640px){nav ul{display:none}.hero h1{font-size:2rem}}
+@media(max-width:760px){nav{border-radius:22px;top:10px}nav .wrap{flex-wrap:wrap;height:auto;padding:8px 10px 6px 16px;row-gap:4px}nav .nr{display:contents}nav .logo{order:1;flex:1}nav .thm{order:2;width:34px;height:34px;font-size:1rem}nav ul{order:3;width:100%;overflow-x:auto;scrollbar-width:none;font-size:.85rem;padding-bottom:2px}nav ul::-webkit-scrollbar{display:none}nav ul a{padding:4px 12px}.hero{padding-top:150px}.hero h1{font-size:2rem}}
 .slider{display:flex;align-items:center;justify-content:center;gap:16px}
 .reels{position:relative;width:340px;max-width:calc(100vw - 140px);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .reel{display:none}.reel.on{display:block}
 .reel iframe{width:100%;height:560px;border:0;display:block;background:#fff}
 .arr{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--line);background:linear-gradient(135deg,#2563eb,#8b5cf6);color:#fff;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
 .arr:hover{transform:scale(1.08)}
+.iglink{display:block;text-align:center;padding:11px;font-weight:700;font-size:.92rem;border-top:1px solid var(--line);background:linear-gradient(90deg,rgba(37,99,235,.12),rgba(139,92,246,.12));color:var(--a);transition:.2s}
+.iglink:hover{color:#fff;background:linear-gradient(90deg,#2563eb,#8b5cf6)}
 .cnt{text-align:center;color:var(--mut);margin-top:12px;font-weight:700}
 @media(max-width:640px){.slider{gap:8px}.arr{width:40px;height:40px}.reel iframe{height:500px}}
 /* compact */
@@ -179,15 +185,15 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 <h2>من شغلي</h2><p class="sub">ريلز من مونتاجي على إنستغرام.</p>
 <div class="slider"><button class="arr" id="rp" aria-label="السابق">→</button>
 <div class="reels">
-<div class="reel on"><iframe src="https://www.instagram.com/reel/DUnzekCiMLd/embed" allowtransparency="true" scrolling="no" title="Reel 1"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DWRsmjnDubo/embed" allowtransparency="true" scrolling="no" title="Reel 2"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DXmvP36CO4O/embed" allowtransparency="true" scrolling="no" title="Reel 3"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/Dd4UGb1R66O/embed" allowtransparency="true" scrolling="no" title="Reel 4"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DX7JItGI3lR/embed" allowtransparency="true" scrolling="no" title="Reel 5"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DXzsL47IZVo/embed" allowtransparency="true" scrolling="no" title="Reel 6"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/De4rCuAh3Cw/embed" allowtransparency="true" scrolling="no" title="Reel 7"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DaDylyfD13e/embed" allowtransparency="true" scrolling="no" title="Reel 8"></iframe></div>
-<div class="reel"><iframe src="https://www.instagram.com/reel/DYH3qZiocQm/embed" allowtransparency="true" scrolling="no" title="Reel 9"></iframe></div>
+<div class="reel on"><iframe src="https://www.instagram.com/reel/DUnzekCiMLd/embed" allowtransparency="true" scrolling="no" title="Reel 1"></iframe><a class="iglink" href="https://www.instagram.com/reel/DUnzekCiMLd/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DWRsmjnDubo/embed" allowtransparency="true" scrolling="no" title="Reel 2"></iframe><a class="iglink" href="https://www.instagram.com/reel/DWRsmjnDubo/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DXmvP36CO4O/embed" allowtransparency="true" scrolling="no" title="Reel 3"></iframe><a class="iglink" href="https://www.instagram.com/reel/DXmvP36CO4O/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/Dd4UGb1R66O/embed" allowtransparency="true" scrolling="no" title="Reel 4"></iframe><a class="iglink" href="https://www.instagram.com/reel/Dd4UGb1R66O/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DX7JItGI3lR/embed" allowtransparency="true" scrolling="no" title="Reel 5"></iframe><a class="iglink" href="https://www.instagram.com/reel/DX7JItGI3lR/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DXzsL47IZVo/embed" allowtransparency="true" scrolling="no" title="Reel 6"></iframe><a class="iglink" href="https://www.instagram.com/reel/DXzsL47IZVo/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/De4rCuAh3Cw/embed" allowtransparency="true" scrolling="no" title="Reel 7"></iframe><a class="iglink" href="https://www.instagram.com/reel/De4rCuAh3Cw/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DaDylyfD13e/embed" allowtransparency="true" scrolling="no" title="Reel 8"></iframe><a class="iglink" href="https://www.instagram.com/reel/DaDylyfD13e/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
+<div class="reel"><iframe src="https://www.instagram.com/reel/DYH3qZiocQm/embed" allowtransparency="true" scrolling="no" title="Reel 9"></iframe><a class="iglink" href="https://www.instagram.com/reel/DYH3qZiocQm/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
 </div>
 <button class="arr" id="rn" aria-label="التالي">←</button></div>
 <div class="cnt" id="rc">1 / 9</div>
@@ -227,6 +233,14 @@ document.getElementById('stRows').innerHTML=d.items.map(function(i){return '<div
 function set(l){b.classList.toggle('light',l);t.textContent=l?'🌙':'☀️';try{localStorage.setItem('thm',l?'light':'dark')}catch(e){}}
 try{if(localStorage.getItem('thm')==='light')set(true)}catch(e){}
 t.onclick=function(){set(!b.classList.contains('light'))};})();
+</script>
+<script>
+(function(){var n=document.querySelector('nav'),ly=scrollY,tk=false,ls=[].slice.call(n.querySelectorAll('ul a'));
+function up(){var y=scrollY,d=y-ly;if(y<80){n.classList.remove('hid');ly=y}else if(d>8){n.classList.add('hid');ly=y}else if(d<-8){n.classList.remove('hid');ly=y}
+var cur='';ls.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<innerHeight*.4)cur=a.getAttribute('href')});
+ls.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')===cur)});tk=false}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});
+n.addEventListener('focusin',function(){n.classList.remove('hid')});up();})();
 </script>
 </body>
 </html>
