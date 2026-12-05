@@ -133,6 +133,21 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 .yt .tx small{color:var(--tq);font-weight:600}
 .rsub{margin:8px 0 14px;text-align:center}
 .swg{margin-bottom:38px}
+.vid video,.sws img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:9999;background:rgba(3,6,18,.88);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .25s}
+.lb.on{display:flex;opacity:1}
+.lbx{position:relative;width:min(1200px,96vw);max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:12px;animation:lbin .3s ease}
+@keyframes lbin{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.lbm{width:100%;display:flex;justify-content:center}
+.lbm img,.lbm video{max-width:100%;max-height:80vh;border-radius:16px;background:#0a1028;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lbm img{background:#fff;padding:10px}
+.lbm iframe{width:100%;aspect-ratio:16/9;max-height:80vh;border:0;border-radius:16px;background:#000}
+.lbc{color:#eaf2ff;font-weight:600;text-align:center;font-size:1rem}
+.lbb{position:fixed;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;transition:.2s;font-family:inherit}
+.lbb:hover{background:linear-gradient(135deg,#2563eb,#8b5cf6);border-color:transparent}
+.lbq{top:18px;left:18px}.lbn{left:18px;top:50%;transform:translateY(-50%)}.lbp{right:18px;top:50%;transform:translateY(-50%)}
+.lb:not(.gal) .lbn,.lb:not(.gal) .lbp{display:none}
+@media(max-width:640px){.lbn,.lbp{top:auto;bottom:18px;transform:none}}
 .cnt{text-align:center;color:var(--mut);margin-top:12px;font-weight:700}
 @media(max-width:640px){.slider{gap:8px}.arr{width:40px;height:40px}.reel iframe{height:500px}}
 /* compact */
@@ -291,6 +306,7 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 </div></div></div></section>
 
 <footer>© 2026 عبد الكافي جوهر · Eng. Abd Alkafi Jawhar</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="lbb lbq" id="lbq" aria-label="إغلاق">✕</button><button class="lbb lbp" id="lbp" aria-label="السابق">→</button><button class="lbb lbn" id="lbn" aria-label="التالي">←</button><div class="lbx"><div class="lbm" id="lbm"></div><div class="lbc" id="lbc"></div></div></div>
 <script>
 (function(){var r=document.querySelectorAll('.reel'),i=0,c=document.getElementById('rc');
 function go(n){r[i].classList.remove('on');i=(n+r.length)%r.length;r[i].classList.add('on');c.textContent=(i+1)+' / '+r.length;}
@@ -323,12 +339,22 @@ n.addEventListener('focusin',function(){n.classList.remove('hid')});up();})();
 <script>
 (function(){var g=document.getElementById('swg'),r=g.querySelectorAll('.sws'),c=document.getElementById('swc'),i=0,t;
 function go(n){r[i].classList.remove('on');i=(n+r.length)%r.length;r[i].classList.add('on');c.textContent=(i+1)+' / '+r.length}
-function st(){clearInterval(t);t=setInterval(function(){go(i+1)},2000)}
+function st(){clearInterval(t);t=setInterval(function(){if(!document.body.classList.contains('lbo'))go(i+1)},2000)}
 document.getElementById('sn').onclick=function(){go(i+1);st()};document.getElementById('sp').onclick=function(){go(i-1);st()};
 g.addEventListener('mouseenter',function(){clearInterval(t)});g.addEventListener('mouseleave',st);st();})();
 </script>
 <script>
-document.querySelectorAll('.ytp').forEach(function(b){b.onclick=function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f)}});
+(function(){var lb=document.getElementById('lb'),m=document.getElementById('lbm'),c=document.getElementById('lbc'),imgs=[].slice.call(document.querySelectorAll('.sws img')),k=-1;
+function open(el,cap,gal){m.innerHTML='';m.appendChild(el);c.textContent=cap||'';lb.classList.toggle('gal',!!gal);lb.classList.add('on');document.body.classList.add('lbo');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('on');document.body.classList.remove('lbo');document.body.style.overflow='';m.innerHTML='';k=-1}
+function showImg(n){k=(n+imgs.length)%imgs.length;var im=new Image();im.src=imgs[k].src;im.alt=imgs[k].alt;open(im,imgs[k].parentNode.querySelector('b').textContent+'  ·  '+(k+1)+' / '+imgs.length,true)}
+imgs.forEach(function(im,n){im.onclick=function(){showImg(n)}});
+document.querySelectorAll('.vid video').forEach(function(v){v.onclick=function(){var x=document.createElement('video');x.src=v.currentSrc||v.src;x.autoplay=x.loop=x.muted=x.controls=true;x.playsInline=true;var f=v.parentNode.querySelector('figcaption');open(x,f?f.textContent:'')}});
+document.querySelectorAll('.ytp').forEach(function(b){b.onclick=function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');var t=b.parentNode.querySelector('.tx b');open(f,t?t.textContent:'')}});
+document.getElementById('lbq').onclick=close;document.getElementById('lbn').onclick=function(){showImg(k+1)};document.getElementById('lbp').onclick=function(){showImg(k-1)};
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lbx')||e.target===m)close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(k>=0&&e.key==='ArrowLeft')showImg(k+1);else if(k>=0&&e.key==='ArrowRight')showImg(k-1)});
+var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(k<0)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)showImg(d>0?k+1:k-1)});})();
 </script>
 </body>
 </html>
