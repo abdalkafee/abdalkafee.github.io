@@ -103,6 +103,10 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 .arr:hover{transform:scale(1.08)}
 .iglink{display:block;text-align:center;padding:11px;font-weight:700;font-size:.92rem;border-top:1px solid var(--line);background:linear-gradient(90deg,rgba(37,99,235,.12),rgba(139,92,246,.12));color:var(--a);transition:.2s}
 .iglink:hover{color:#fff;background:linear-gradient(90deg,#2563eb,#8b5cf6)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:34px}
+.vid{position:relative;border-radius:18px;padding:2px;background:conic-gradient(from var(--ang),#2563eb,#38bdf8,#2dd4bf,#8b5cf6,#2563eb);animation:spin 6s linear infinite;box-shadow:0 10px 30px rgba(56,189,248,.18)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#0a1028}
+.vid figcaption{position:absolute;bottom:10px;right:12px;left:12px;padding:6px 12px;border-radius:999px;background:rgba(7,11,26,.7);backdrop-filter:blur(8px);color:#eaf2ff;font-size:.85rem;font-weight:700;width:fit-content}
 .cnt{text-align:center;color:var(--mut);margin-top:12px;font-weight:700}
 @media(max-width:640px){.slider{gap:8px}.arr{width:40px;height:40px}.reel iframe{height:500px}}
 /* compact */
@@ -183,6 +187,10 @@ footer{text-align:center;color:var(--mut);padding:30px 0;font-size:.9rem;border-
 
 <section id="work"><div class="wrap">
 <h2>من شغلي</h2><p class="sub">ريلز من مونتاجي على إنستغرام.</p>
+<div class="vids">
+<figure class="vid"><video src="videos/quarter-car.mp4" poster="videos/quarter-car.jpg" autoplay muted loop playsinline preload="auto"></video><figcaption>معادلة التحليل الديناميكي لنموذج ربع سيارة</figcaption></figure>
+<figure class="vid"><video src="videos/shock-absorber.mp4" poster="videos/shock-absorber.jpg" autoplay muted loop playsinline preload="auto"></video><figcaption>تجميع مساعد سيارة 3D</figcaption></figure>
+</div>
 <div class="slider"><button class="arr" id="rp" aria-label="السابق">→</button>
 <div class="reels">
 <div class="reel on"><iframe src="https://www.instagram.com/reel/DUnzekCiMLd/embed" allowtransparency="true" scrolling="no" title="Reel 1"></iframe><a class="iglink" href="https://www.instagram.com/reel/DUnzekCiMLd/" target="_blank" rel="noopener">شوف المنشور على إنستغرام ↗</a></div>
