@@ -1,5 +1,5 @@
 {
- "total": 8954,
+ "total": 8953,
  "items": [
   {
    "id": "youtube_gamer",
@@ -19,7 +19,7 @@
   {
    "id": "telegram_mechanical",
    "label": "Telegram · Mechanical Power",
-   "count": 525
+   "count": 524
   },
   {
    "id": "instagram",
@@ -37,5 +37,5 @@
    "count": 476
   }
  ],
- "updated": "2026-12-13T13:11Z"
+ "updated": "2026-12-13T19:02Z"
 }
