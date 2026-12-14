@@ -1,5 +1,5 @@
 {
- "total": 8953,
+ "total": 8952,
  "items": [
   {
    "id": "youtube_gamer",
@@ -14,17 +14,17 @@
   {
    "id": "telegram_solidworks",
    "label": "Telegram · SolidWorks 3D",
-   "count": 275
+   "count": 274
   },
   {
    "id": "telegram_mechanical",
    "label": "Telegram · Mechanical Power",
-   "count": 524
+   "count": 523
   },
   {
    "id": "instagram",
    "label": "Instagram · abd_alkafi_jawhar",
-   "count": 452
+   "count": 453
   },
   {
    "id": "instagram_hidaya",
@@ -37,5 +37,5 @@
    "count": 476
   }
  ],
- "updated": "2026-12-13T19:02Z"
+ "updated": "2026-12-14T01:27Z"
 }
