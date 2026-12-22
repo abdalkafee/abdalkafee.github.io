@@ -1,5 +1,5 @@
 {
- "total": 8970,
+ "total": 8968,
  "items": [
   {
    "id": "youtube_gamer",
@@ -14,7 +14,7 @@
   {
    "id": "telegram_solidworks",
    "label": "Telegram · SolidWorks 3D",
-   "count": 278
+   "count": 276
   },
   {
    "id": "telegram_mechanical",
@@ -37,5 +37,5 @@
    "count": 479
   }
  ],
- "updated": "2026-12-22T12:49Z"
+ "updated": "2026-12-22T18:43Z"
 }
