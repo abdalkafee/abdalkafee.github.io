@@ -26,6 +26,8 @@ SOURCES = [
     ("telegram_solidworks", "Telegram · SolidWorks 3D", lambda: tg("solidworks3Di")),
     ("telegram_mechanical", "Telegram · Mechanical Power", lambda: tg("mechanical_Power_Aj")),
     ("instagram", "Instagram · abd_alkafi_jawhar", lambda: ig("abd_alkafi_jawhar")),
+    ("telegram_3d", "Telegram · Jawhar 3D", lambda: tg("Jawhar_3D")),
+    ("instagram_3d", "Instagram · jawhar_3d", lambda: ig("jawhar_3d")),
     ("instagram_hidaya", "Instagram · hidaya_hj1", lambda: ig("hidaya_hj1")),
     ("facebook", "Facebook · abd.alkafi.jawhar", lambda: fb("abd.alkafi.jawhar")),
 ]
